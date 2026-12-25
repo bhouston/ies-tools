@@ -101,6 +101,7 @@ describe('LDT diagnostic ranges', () => {
       } catch (caught) {
         return caught as LDTParseError;
       }
+      return undefined;
     })()!;
     expect(error).toBeInstanceOf(LDTParseError);
     expect(error.message).toContain('Gamma angles');
@@ -303,6 +304,6 @@ describe('range edge cases', () => {
       [{ measurementTilt: Number.NaN }, 'measurement tilt must be finite'],
       [{ lampSets: [] }, 'one to twenty lamp sets'],
     ] as [Partial<LDTProfile>, string][])
-      expect(() => validateLDT({ ...native, ...change } as LDTProfile)).toThrow(message);
+      expect(() => validateLDT({ ...native, ...change })).toThrow(message);
   });
 });

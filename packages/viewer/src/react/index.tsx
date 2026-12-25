@@ -60,6 +60,7 @@ export interface LightViewerProps extends Partial<ViewerSettings> {
   ref?: Ref<LightViewerHandle>;
 }
 function providedSettings(settings: Partial<ViewerSettings>): Partial<ViewerSettings> {
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- settings props may be passed as undefined by JavaScript callers
   return Object.fromEntries(Object.entries(settings).filter(([, value]) => value !== undefined));
 }
 
@@ -86,6 +87,7 @@ export function LightViewer({
   showWall,
   wallDistance,
   floorDistance,
+  // oxlint-disable-next-line typescript/no-deprecated -- still honoured until the next major version
   lightOffset,
   toneMapping,
   helper,
@@ -130,6 +132,7 @@ export function LightViewer({
           showWall,
           wallDistance,
           floorDistance,
+          // oxlint-disable-next-line typescript/no-deprecated -- still honoured until the next major version
           lightOffset,
           toneMapping,
           helper,
@@ -223,6 +226,7 @@ export function LightViewer({
         showWall,
         wallDistance,
         floorDistance,
+        // oxlint-disable-next-line typescript/no-deprecated -- still honoured until the next major version
         lightOffset,
         toneMapping,
         helper,

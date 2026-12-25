@@ -228,6 +228,7 @@ export function applyLightSceneSettings(objects: LightScene, settings: ViewerSet
 
 /** World position of the luminaire: `lightOffset` along X, `floorDistance` up, `wallDistance` in front of the wall. */
 export const lightPosition = (objects: Pick<LightScene, 'wallZ'>, settings: ViewerSettings) =>
+  // oxlint-disable-next-line typescript/no-deprecated -- still honoured until the next major version
   new THREE.Vector3(settings.lightOffset, settings.floorDistance, objects.wallZ + settings.wallDistance);
 
 /** Largest vertical angle (0° = nadir) whose intensity exceeds 1% of the peak, in degrees. */
@@ -333,6 +334,7 @@ export function fitDistanceChange(
 /** Point the measurement ramp and contour lines at a legend; undefined shows an empty scale. */
 export function applyIlluminanceLegend(objects: LightScene, legend: IlluminanceLegend | undefined): void {
   const levels = legend?.levels.slice(-MAX_CONTOUR_LEVELS) ?? [];
+  // oxlint-disable-next-line typescript/prefer-nullish-coalescing -- a zero peak must also fall back to 1
   objects.uniforms.rampPeak.value = legend?.peak || 1;
   objects.uniforms.rampDecades.value = legend?.decades ?? 3;
   objects.uniforms.levelCount.value = levels.length;

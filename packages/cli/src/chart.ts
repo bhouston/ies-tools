@@ -55,6 +55,7 @@ export async function chartPhotometry(text: string, options: ChartOptions = {}):
   const type = options.type ?? 'polar';
   const format = options.format ?? 'svg';
   if (!CHART_TYPES.includes(type)) throw new Error(`Unknown chart type: ${type}`);
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates the public option for JavaScript callers
   if (format !== 'svg' && format !== 'png') throw new Error('Chart format must be svg or png');
   const axis = options.axis ?? 'vertical',
     upAxis = options.upAxis ?? 'y',

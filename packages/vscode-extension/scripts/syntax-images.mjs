@@ -107,12 +107,12 @@ try {
   ]) {
     await page.setContent(await html(scopeName, lines));
     await page.evaluate(() => document.fonts.ready);
-    const out = new URL(`images/${name}`, pkg);
+    const out = new URL(`images/${String(name)}`, pkg);
     await page.locator('#code').screenshot({ path: out.pathname, omitBackground: true });
     const docs = new URL('../docs/static/img/vscode/', pkg);
     mkdirSync(docs, { recursive: true });
     copyFileSync(out, new URL(name, docs));
-    console.log(`wrote images/${name}`);
+    console.log(`wrote images/${String(name)}`);
   }
 } finally {
   await browser.close();

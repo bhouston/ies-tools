@@ -184,7 +184,7 @@ export function IntensityGraph({
             return (
               <g key={angle}>
                 <path
-                  d={`M${center.x} ${center.y}L${polarPoint(angle, center.radius)}`}
+                  d={`M${center.x} ${center.y}L${polarPoint(angle, center.radius).join(',')}`}
                   stroke="#4b5563"
                   strokeDasharray="1 3"
                 />
@@ -200,7 +200,7 @@ export function IntensityGraph({
               </g>
             );
           })}
-          {markers.map((m) => marker(m, `M${center.x} ${center.y}L${polarPoint(m.angle, center.radius)}`))}
+          {markers.map((m) => marker(m, `M${center.x} ${center.y}L${polarPoint(m.angle, center.radius).join(',')}`))}
           {diagram!.curves.map((curve, i) => (
             <polyline
               key={`${curve.plane}-${i}`}

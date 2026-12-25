@@ -102,14 +102,14 @@ export function lensSummary(result: PhotometrySourceDescription): { title: strin
   const inspection = inspectParsedPhotometry(result.profile);
   const beam = (plane: number) => {
     const value = inspection.beamAngles.find((item) => item.horizontalDegrees === plane)?.beamAngleDegrees;
-    return value == null ? null : `${value.toFixed(1)}°`;
+    return value === null || value === undefined ? null : `${value.toFixed(1)}°`;
   };
   const [c0, c90] = [beam(0), beam(90)];
   const parts = [
-    inspection.integratedFluxLumens == null ? null : `Φ ${Math.round(inspection.integratedFluxLumens)} lm`,
-    inspection.peakCandela == null ? null : `Imax ${Math.round(inspection.peakCandela)} cd`,
+    inspection.integratedFluxLumens === null ? null : `Φ ${Math.round(inspection.integratedFluxLumens)} lm`,
+    inspection.peakCandela === null ? null : `Imax ${Math.round(inspection.peakCandela)} cd`,
     c0 || c90 ? `beam ${c0 ?? '–'}/${c90 ?? '–'}` : null,
-    inspection.luminousEfficacyLumensPerWatt == null
+    inspection.luminousEfficacyLumensPerWatt === null
       ? null
       : `${inspection.luminousEfficacyLumensPerWatt.toFixed(1)} lm/W`,
   ].filter(Boolean);

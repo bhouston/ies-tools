@@ -8,7 +8,7 @@ export default function LiveLightViewer({ src = '/lights/track-light.ies', style
   const url = useBaseUrl(src);
   const bundleUrl = useBaseUrl('/viewer/light-viewer.js');
   useEffect(() => {
-    import(/* webpackIgnore: true */ bundleUrl);
+    void import(/* webpackIgnore: true */ bundleUrl);
   }, [bundleUrl]);
   return <light-viewer src={url} style={{ display: 'block', height: 480, ...style }} {...attributes} />;
 }

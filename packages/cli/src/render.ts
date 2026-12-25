@@ -1,6 +1,6 @@
 import type { Browser } from 'playwright-core';
 import { parsePhotometry, serializeIES } from '@ies-tools/core';
-import { servePreview } from './index.js';
+import { servePreview } from './preview.js';
 
 export interface HardwareGPUInfo {
   vendor: string;

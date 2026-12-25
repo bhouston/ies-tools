@@ -1,4 +1,5 @@
-import { parseIES, sampleIntensity, type IESProfile } from './index.js';
+import { parseIES } from './ies.js';
+import { sampleIntensity, type IESProfile } from './profile.js';
 import {
   measuredCPlaneIndices,
   parseLDT,
@@ -77,6 +78,7 @@ function isDocument(value: PhotometricInput): value is PhotometricDocument {
   return 'sourceFormat' in value;
 }
 function isLDT(value: IESProfile | LDTProfile): value is LDTProfile {
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- runtime check for untyped input
   return 'format' in value && value.format === 'ldt';
 }
 function scaledDimensions(value: LDTDimensions, scale: number): LDTDimensions {

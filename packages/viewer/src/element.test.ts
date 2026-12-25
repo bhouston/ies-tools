@@ -191,7 +191,7 @@ describe('light-viewer DOM and source lifecycle with a mocked GPU boundary', () 
   it('loads LDT and retains legacy profile and source document event fields', async () => {
     const viewer = element(),
       loads: unknown[] = [];
-    viewer.addEventListener('load', (event) => loads.push((event as CustomEvent).detail));
+    viewer.addEventListener('load', (event) => loads.push((event as unknown as CustomEvent).detail));
     viewer.photometryText = ldtSource();
     mount(viewer);
     await flush();
@@ -211,7 +211,7 @@ describe('light-viewer DOM and source lifecycle with a mocked GPU boundary', () 
     vi.stubGlobal('navigator', { clipboard: { writeText } });
     const viewer = element();
     const errors: CustomEvent[] = [];
-    viewer.addEventListener('error', (event) => errors.push(event as CustomEvent));
+    viewer.addEventListener('error', (event) => errors.push(event as unknown as CustomEvent));
     viewer.setAttribute('src', '/missing.ies');
     viewer.setAttribute('charts', 'true');
     mount(viewer);
@@ -319,7 +319,7 @@ describe('light-viewer DOM and source lifecycle with a mocked GPU boundary', () 
   it('supports lamp-set selection and reports malformed attributes', async () => {
     const viewer = element(),
       errors: string[] = [];
-    viewer.addEventListener('error', (event) => errors.push((event as CustomEvent).detail.message));
+    viewer.addEventListener('error', (event) => errors.push((event as unknown as CustomEvent).detail.message));
     viewer.setAttribute('format', 'ldt');
     viewer.setAttribute('lamp-set-index', '1');
     viewer.data = ldtSource({ alternatives: true });
@@ -365,7 +365,7 @@ describe('light-viewer DOM and source lifecycle with a mocked GPU boundary', () 
   it('binds all controls, reflects attributes and emits a single composed settings event', () => {
     const viewer = mount(element()),
       events: CustomEvent[] = [];
-    viewer.addEventListener('settingschange', (event) => events.push(event as CustomEvent));
+    viewer.addEventListener('settingschange', (event) => events.push(event as unknown as CustomEvent));
     const wall = input(viewer, 'showWall');
     act(() => {
       wall.click();
@@ -432,7 +432,7 @@ describe('light-viewer DOM and source lifecycle with a mocked GPU boundary', () 
   it('reflects the exposure metered while applying a setting, with one settings event', () => {
     const viewer = mount(element()),
       events: CustomEvent[] = [];
-    viewer.addEventListener('settingschange', (event) => events.push(event as CustomEvent));
+    viewer.addEventListener('settingschange', (event) => events.push(event as unknown as CustomEvent));
     // Auto exposure re-meters inside setSettings and reports it through the viewer's own event.
     controllers[0]!.setSettings.mockImplementation((patch: Partial<ViewerSettings>) =>
       controllers[0]!.drag({ ...patch, exposure: 7.3 }),
@@ -448,7 +448,7 @@ describe('light-viewer DOM and source lifecycle with a mocked GPU boundary', () 
   it('reflects light drags inside the viewer to attributes, the panel and one settings event', () => {
     const viewer = mount(element()),
       events: CustomEvent[] = [];
-    viewer.addEventListener('settingschange', (event) => events.push(event as CustomEvent));
+    viewer.addEventListener('settingschange', (event) => events.push(event as unknown as CustomEvent));
     act(() => controllers[0]!.drag({ floorDistance: 2.5, wallDistance: 1.25 }));
     expect(viewer.settings).toMatchObject({ floorDistance: 2.5, wallDistance: 1.25 });
     expect(viewer.getAttribute('floor-distance')).toBe('2.5');
@@ -459,6 +459,7 @@ describe('light-viewer DOM and source lifecycle with a mocked GPU boundary', () 
   it('keeps the deprecated light-offset attribute working without a panel field', () => {
     const viewer = mount(element());
     act(() => viewer.setAttribute('light-offset', '1.5'));
+    // oxlint-disable-next-line typescript/no-deprecated -- covers the deprecated option while it is supported
     expect(viewer.settings.lightOffset).toBe(1.5);
     expect(controllers[0]!.setSettings).toHaveBeenLastCalledWith(expect.objectContaining({ lightOffset: 1.5 }));
     expect(viewer.shadowRoot!.querySelector('[name="lightOffset"]')).toBeNull();

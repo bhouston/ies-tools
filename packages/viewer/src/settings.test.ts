@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { parseIES } from '@ies-tools/core';
+import { parseIES, luminousShape } from '@ies-tools/core';
 import { iesSource } from '../../core/test/iesSource.js';
-import { DEFAULT_VIEWER_SETTINGS, resolveViewerSettings, TONE_MAPPING_OPTIONS } from './settings.js';
+import {
+  DEFAULT_VIEWER_SETTINGS,
+  resolveViewerSettings,
+  TONE_MAPPING_OPTIONS,
+  viewerSettingFromAttribute,
+} from './settings.js';
 import {
   createLightScene,
   applyLightSceneSettings,
@@ -17,8 +22,6 @@ import {
   setLightSceneProfile,
   TONE_MAPPING,
 } from './scene.js';
-import { luminousShape } from '@ies-tools/core';
-import { viewerSettingFromAttribute } from './settings.js';
 
 const size = (geometry: THREE.BufferGeometry) => {
   geometry.computeBoundingBox();
@@ -72,6 +75,7 @@ describe('physical scene settings', () => {
       const next = resolveViewerSettings({
         wallDistance: 5,
         floorDistance: 4,
+        // oxlint-disable-next-line typescript/no-deprecated -- covers the deprecated option while it is supported
         lightOffset: 1.5,
         showWall: false,
         exposure: 2,

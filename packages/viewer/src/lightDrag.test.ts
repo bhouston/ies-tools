@@ -70,6 +70,7 @@ it('selects, drags the light in the plane perpendicular to the wall without orbi
   expect(settings()).toMatchObject({ lightOffset: 0, floorDistance: 3, wallDistance: 1.5 });
   // A pointer off to the side, even with Shift held, never moves the light along the wall.
   pointer('pointermove', screen(light.clone().add(new THREE.Vector3(2, 0, 0))), { buttons: 1, shiftKey: true });
+  // oxlint-disable-next-line typescript/no-deprecated -- covers the deprecated option while it is supported
   expect(settings().lightOffset).toBe(0);
   pointer('pointerup', screen(light));
   expect(orbit).toHaveBeenLastCalledWith(true);
@@ -87,6 +88,7 @@ it('selects, drags the light in the plane perpendicular to the wall without orbi
 
 it('keeps a deprecated light offset set elsewhere and drags from a near edge-on camera', () => {
   const { objects, camera, move, screen, pointer, settings } = setup();
+  // oxlint-disable-next-line typescript/no-deprecated -- covers the deprecated option while it is supported
   move({ lightOffset: 1.5 });
   // Looking straight at the wall, the perpendicular plane is edge-on; the camera-facing fallback still lifts it.
   camera.position.set(1.6, 2, 8);

@@ -31,8 +31,9 @@ export interface IsoluxGraphProps extends IsoluxOptions {
 }
 
 const crcTable = Array.from({ length: 256 }, (_, n) => {
-  for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
-  return n >>> 0;
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
 });
 function crc32(bytes: Uint8Array): number {
   let c = ~0;
@@ -97,6 +98,7 @@ export function pngDataUri(width: number, height: number, raw: Uint8Array): stri
 export function IsoluxGraph({
   profile,
   contourLevels,
+  // oxlint-disable-next-line typescript/no-deprecated -- still honoured until the next major version
   contours,
   minContour,
   colorScale = 'log',
@@ -106,6 +108,7 @@ export function IsoluxGraph({
   style,
   ...options
 }: IsoluxGraphProps) {
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates the public prop for JavaScript callers
   if (colorScale !== 'log' && colorScale !== 'linear') throw new RangeError('Colour scale must be log or linear');
   const grid = buildIsoluxGrid(profile, options);
   const levels = contourLevels ?? contours ?? isoluxContourLevels(grid.maximum, { minContour });

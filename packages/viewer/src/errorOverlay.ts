@@ -2,6 +2,7 @@ function errorText(value: unknown): string {
   if (value instanceof Error) return value.message;
   if (typeof value === 'object' && value !== null) {
     try {
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- JSON.stringify returns undefined for some values, whatever its type says
       return JSON.stringify(value) ?? 'Unknown error';
     } catch {
       return 'Unable to serialize error details';
@@ -58,7 +59,7 @@ export class ErrorOverlay {
     copy.type = 'button';
     copy.className = 'error-log-copy';
     copy.textContent = 'Copy to clipboard';
-    copy.addEventListener('click', async () => {
+    const copyLog = async () => {
       const revision = this.#revision;
       const text = [this.#title.textContent, this.#message.textContent, this.#detail.textContent].join('\n\n');
       copy.disabled = true;
@@ -70,7 +71,8 @@ export class ErrorOverlay {
       } finally {
         copy.disabled = false;
       }
-    });
+    };
+    copy.addEventListener('click', () => void copyLog());
     footer.append(this.#copyStatus, copy);
     this.root.append(header, this.#message, this.#detail, footer);
   }

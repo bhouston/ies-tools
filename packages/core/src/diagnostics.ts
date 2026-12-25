@@ -1,26 +1,8 @@
-import { IESParseError, parseIES, type IESProfile } from './index.js';
+import { IESParseError, parseIES } from './ies.js';
+import type { IESDiagnosticCode, IESProfile } from './profile.js';
 import { profileRanges, type SourceRange } from './source.js';
 
-export type IESDiagnosticCode =
-  | 'IES_PARSE_ERROR'
-  | 'IES_MISSING_TILT'
-  | 'IES_UNSUPPORTED_HEADER'
-  | 'IES_EXTERNAL_TILT'
-  | 'IES_INVALID_NUMBER'
-  | 'IES_INVALID_COUNT'
-  | 'IES_TABLE_LIMIT'
-  | 'IES_INVALID_RANGE'
-  | 'IES_INVALID_ANGLES'
-  | 'IES_INVALID_COVERAGE'
-  | 'IES_NEGATIVE_CANDELA'
-  | 'IES_SCALED_OVERFLOW'
-  | 'IES_TRAILING_DATA'
-  | 'IES_REQUIRED_METADATA'
-  | 'IES_UNSUPPORTED_COORDINATES'
-  | 'IES_PARTIAL_VERTICAL_COVERAGE'
-  | 'IES_HORIZONTAL_SEAM_MISMATCH'
-  | 'IES_RESERVED_FIELD'
-  | 'IES_FILE_GENERATION_TYPE';
+export type { IESDiagnosticCode };
 
 export interface IESDiagnostic {
   code: IESDiagnosticCode;

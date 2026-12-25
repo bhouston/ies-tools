@@ -1,5 +1,5 @@
 // Pure photometric chart data: no React, Three.js or DOM. Renderers live in @ies-tools/viewer.
-import { sampleIntensity, type IESProfile } from './index.js';
+import { sampleIntensity, type IESProfile } from './profile.js';
 import { getBeamAngles, type BeamAngles } from './metrics.js';
 import { luminousShape } from './shape.js';
 

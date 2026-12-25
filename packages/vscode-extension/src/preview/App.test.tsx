@@ -19,15 +19,15 @@ beforeEach(() => {
   root = createRoot(host);
 });
 afterEach(async () => {
-  await act(() => root.unmount());
+  await act(async () => root.unmount());
   host.remove();
 });
 async function mount() {
-  await act(() => root.render(<App />));
+  await act(async () => root.render(<App />));
 }
 async function source(text: string, format: 'ies' | 'ldt' = 'ies') {
   const message = createPreviewUpdate(text, format, 'example.' + format);
-  await act(() => window.dispatchEvent(new MessageEvent('message', { data: message })));
+  await act(async () => window.dispatchEvent(new MessageEvent('message', { data: message })));
 }
 
 describe('React photometric preview information', () => {
@@ -61,7 +61,7 @@ describe('React photometric preview information', () => {
     await source(iesSource({ metadata: '[TEST] safe\n[MANUFAC] <img src=x onerror="alert(1)">' }));
     expect(host.textContent).toContain('<img src=x onerror="alert(1)">');
     expect(host.querySelector('img')).toBeNull();
-    await act(() =>
+    await act(async () =>
       host
         .querySelector('light-viewer')!
         .dispatchEvent(new CustomEvent('error', { detail: { message: 'Type C rendering only' } })),
@@ -80,7 +80,7 @@ describe('React photometric preview information', () => {
         sourceLoads++;
       },
     });
-    await act(() => (host.querySelector('input[type=checkbox]') as HTMLInputElement).click());
+    await act(async () => (host.querySelector('input[type=checkbox]') as HTMLInputElement).click());
     expect(host.textContent).toContain('Fails strict validation');
     expect(sourceLoads).toBe(0);
     expect(host.textContent).toContain('Integrated luminaire flux');
@@ -90,7 +90,7 @@ describe('React photometric preview information', () => {
     await source(ldtSource({ alternatives: true }), 'ldt');
     expect(host.textContent).toContain('Select an alternative configuration');
     const select = host.querySelector('select[aria-label="Alternative lamp configuration"]') as HTMLSelectElement;
-    await act(() => {
+    await act(async () => {
       select.value = '1';
       select.dispatchEvent(new Event('change', { bubbles: true }));
     });
@@ -103,7 +103,7 @@ describe('React photometric preview information', () => {
     await mount();
     await source(iesSource());
     const content = host.textContent;
-    await act(() => window.dispatchEvent(new MessageEvent('message', { data: { type: 'update', text: 13 } })));
+    await act(async () => window.dispatchEvent(new MessageEvent('message', { data: { type: 'update', text: 13 } })));
     expect(host.textContent).toBe(content);
   });
 });
