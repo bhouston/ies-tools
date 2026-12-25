@@ -250,7 +250,7 @@ describe('PhotometryInfoPanel hierarchy and source honesty', () => {
     let strict = false;
     const inspection = inspectPhotometry(ldtSource({ alternatives: true }), 'ldt', 1);
     try {
-      await act(() =>
+      await act(async () =>
         root.render(
           <PhotometryInfoPanel
             inspection={inspection}
@@ -269,11 +269,11 @@ describe('PhotometryInfoPanel hierarchy and source honesty', () => {
       const validation = disclosure(host, 'Validation');
       validation.querySelector('summary')!.click();
       expect(validation.open).toBe(true);
-      await act(() => (validation.querySelector('input') as HTMLInputElement).click());
+      await act(async () => (validation.querySelector('input') as HTMLInputElement).click());
       expect(strict).toBe(true);
       expect(rowValue(disclosure(host, 'Light source'), 'Color')).toBe('4,000 K');
     } finally {
-      await act(() => root.unmount());
+      await act(async () => root.unmount());
       host.remove();
     }
   });

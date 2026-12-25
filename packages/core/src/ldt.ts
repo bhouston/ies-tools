@@ -125,6 +125,7 @@ export function validateLDT(
   nonnegative(profile.luminousArea.length, 'luminous length', 'luminousArea.length');
   for (const [index, height] of profile.luminousArea.heights.entries())
     nonnegative(height, 'luminous height', `luminousArea.heights.${index}`);
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates caller-supplied profiles
   if (profile.luminousArea.heights.length !== 4)
     fail('four luminous-area heights are required', 'luminousArea.heights', 0);
   for (const [name, value, key] of [

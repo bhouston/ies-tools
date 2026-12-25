@@ -36,7 +36,7 @@ const background = (svg: string) => {
 const invalid =
   (props: Record<string, unknown>, graph: typeof IntensityGraph | typeof IsoluxGraph = IntensityGraph) =>
   () =>
-    renderToStaticMarkup(createElement(graph as typeof IntensityGraph, { profile, ...props }));
+    renderToStaticMarkup(createElement(graph, { profile, ...props }));
 const center = ([x, y, width, height]: number[]) => [x! + width! / 2, y! + height! / 2];
 
 describe('Graph aspect ratio', () => {
@@ -223,6 +223,7 @@ ${vertical.map((v) => 1000 * Math.cos((v * Math.PI) / 180) ** 2).join(' ')}
   });
   it('renders an accessible physically scaled isolux map with requested contours', () => {
     const markup = renderToStaticMarkup(
+      // oxlint-disable-next-line typescript/no-deprecated -- covers the deprecated option while it is supported
       createElement(IsoluxGraph, { profile, mountingHeight: 2, extent: 4, resolution: 11, contours: [5, 10] }),
     );
     expect(markup).toContain('Ground illuminance isolux graph');

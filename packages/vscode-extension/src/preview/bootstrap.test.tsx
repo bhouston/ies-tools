@@ -18,7 +18,7 @@ class RendererBoundary extends HTMLElement {
 }
 beforeAll(() => customElements.define('light-viewer', RendererBoundary));
 afterEach(async () => {
-  if (root) await act(() => root!.unmount());
+  if (root) await act(async () => root!.unmount());
   root = undefined;
   document.body.replaceChildren();
 });

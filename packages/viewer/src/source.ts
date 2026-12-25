@@ -56,6 +56,7 @@ export function createPhotometrySourceLoader(fetcher: PhotometryFetch = (url, in
         // Let same-turn source changes cancel even in-memory parsing before publishing a result.
         await Promise.resolve();
         if (controller.signal.aborted || current !== revision) return undefined;
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- validates the public input for JavaScript callers
         if (source.format !== undefined && source.format !== 'ies' && source.format !== 'ldt') {
           throw new Error('Photometric format must be ies or ldt');
         }
@@ -103,6 +104,7 @@ export function createPhotometrySourceLoader(fetcher: PhotometryFetch = (url, in
             );
           }
         }
+        // oxlint-disable-next-line typescript/no-unnecessary-condition -- the signal can abort during the awaits above
         if (controller.signal.aborted || current !== revision || text === undefined) return undefined;
         if (/^\s*(?:<!doctype\s+html\b|<html\b)/i.test(text)) {
           throw new Error(

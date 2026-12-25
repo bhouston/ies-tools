@@ -1,5 +1,5 @@
 // Illuminance measurement helpers for false-colour receivers: units, auto-ranged legend and colour ramp.
-import { sampleIntensity, type IESProfile } from './index.js';
+import { sampleIntensity, type IESProfile } from './profile.js';
 import { LOG_DECADES, logTicks } from './charts.js';
 
 export type MeasurementUnits = 'metric' | 'imperial';

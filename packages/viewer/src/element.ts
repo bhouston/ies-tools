@@ -1,5 +1,5 @@
 import { ErrorOverlay } from './errorOverlay.js';
-import type { PhotometricDocument } from '@ies-tools/core';
+import type { PhotometricDocument, IESProfile } from '@ies-tools/core';
 import {
   DEFAULT_VIEWER_SETTINGS,
   VIEWER_SETTINGS_ATTRIBUTES,
@@ -9,7 +9,6 @@ import {
   type ViewerSettings,
 } from './settings.js';
 import { SettingsPanel, type SettingsPanelMode, type ViewerTab } from './settingsPanel.js';
-import type { IESProfile } from '@ies-tools/core';
 import { ELEMENT_STYLES } from './elementStyles.js';
 import { createLightViewer, type LightViewerCaptureOptions, type LightViewerController } from './viewer.js';
 import { createPhotometrySourceLoader, parseLampSetIndex, type PhotometryFormat } from './source.js';
@@ -254,6 +253,7 @@ export class LightViewerElement extends ElementBase {
         format: (this.getAttribute('format') as PhotometryFormat | undefined) ?? undefined,
         lampSetIndex: parseLampSetIndex(this.getAttribute('lamp-set-index')),
       });
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- the element can be disconnected during the await above
       if (revision !== this.#revision || !this.isConnected || !this.#viewer) return;
       if (!next) {
         this.#viewer.clear();

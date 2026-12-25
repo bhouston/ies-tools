@@ -1,4 +1,4 @@
-import { sampleIntensity, type IESProfile, type IESTilt } from './index.js';
+import { sampleIntensity, type IESProfile, type IESTilt } from './profile.js';
 
 /** Absolute candela on a horizontal-major angular grid. No metadata or lamp rating is required. */
 export type PhotometricGrid = Pick<
@@ -254,6 +254,7 @@ export function getBeamAngles(profile: IESProfile, horizontalDegrees = 0, tiltDe
   const field = width(0.1);
   return {
     horizontalDegrees: ((horizontalDegrees % 360) + 360) % 360,
+    // oxlint-disable-next-line typescript/prefer-nullish-coalescing -- || also replaces NaN
     peakDirectionDegrees: directions[peakIndex] || 0,
     peakCandela: peak,
     beamAngleDegrees: beam.angle,

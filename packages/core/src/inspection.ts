@@ -1,18 +1,8 @@
-import {
-  detectPhotometricFormat,
-  diagnoseIES,
-  parseIES,
-  parseLDT,
-  summarizeIES,
-  toPhotometricDocument,
-  validateIES,
-  LDTParseError,
-  IESParseError,
-  type IESDiagnostic,
-  type IESProfile,
-  type LDTProfile,
-  type PhotometricLampSet,
-} from './index.js';
+import { diagnoseIES, validateIES, type IESDiagnostic } from './diagnostics.js';
+import { parseIES, summarizeIES, IESParseError } from './ies.js';
+import { parseLDT, LDTParseError, type LDTProfile } from './ldt.js';
+import { detectPhotometricFormat, toPhotometricDocument, type PhotometricLampSet } from './photometry.js';
+import { type IESProfile } from './profile.js';
 import { profileRanges, type SourceField } from './source.js';
 import { unsupportedExtendedMetrics } from './metrics.js';
 
@@ -149,6 +139,7 @@ export function inspectPhotometry(text: string, format: InputFormat, lampSetInde
 }
 
 function isLDTProfile(profile: IESProfile | LDTProfile): profile is LDTProfile {
+  // oxlint-disable-next-line typescript/no-unnecessary-condition -- runtime check for untyped input
   return 'format' in profile && profile.format === 'ldt';
 }
 

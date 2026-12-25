@@ -6,7 +6,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { parsePhotometry, parseLDT, serializeLDT, writeLDT } from '@ies-tools/core';
 import { chartPhotometry } from './chart.js';
 import { imageDimensions, renderPhotometry, requireHardwareGPU } from './render.js';
-import yargs from 'yargs';
+import yargs, { type CommandModule } from 'yargs';
 import { command as chart } from './commands/chart.js';
 import { command as render } from './commands/render.js';
 import { imageOptions, runImageCommand, writeImageExclusively, type ImageCommandOptions } from './images.js';
@@ -17,11 +17,12 @@ async function parseImageArguments(name: 'render' | 'chart', argv: string[]) {
   await yargs([name, ...argv])
     .command({
       ...(name === 'render' ? render : chart),
-      handler: (parsed) => void (options = imageOptions(name, parsed)),
-    })
+      handler: (parsed: Parameters<typeof imageOptions>[1]) => void (options = imageOptions(name, parsed)),
+    } as unknown as CommandModule)
     .strict()
     .exitProcess(false)
     .fail((message, error) => {
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- yargs passes no error for validation failures
       throw error ?? new Error(message);
     })
     .parseAsync();

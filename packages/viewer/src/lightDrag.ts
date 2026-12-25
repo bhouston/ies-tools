@@ -165,6 +165,7 @@ export function attachLightDrag({
     }
     // Registered before OrbitControls: disabling orbit here makes it ignore this press.
     orbit(false);
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- setPointerCapture is missing in some DOM implementations
     canvas.setPointerCapture?.(event.pointerId);
     canvas.focus({ preventScroll: true });
     canvas.style.cursor = 'grabbing';

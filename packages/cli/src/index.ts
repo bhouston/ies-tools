@@ -23,6 +23,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
     .epilogue('Files remain on your computer. The viewer binds to 127.0.0.1.')
     .exitProcess(false)
     .fail((message, error) => {
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- yargs passes no error for validation failures
       throw error ?? new Error(`${message}. Run ies --help.`);
     })
     .parseAsync();

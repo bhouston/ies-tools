@@ -1,3 +1,5 @@
+import type * as Three from 'three';
+import type * as OrbitControlsModule from 'three/addons/controls/OrbitControls.js';
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest';
 import { WebGLRenderer } from 'three';
@@ -23,7 +25,7 @@ const gpu = vi.hoisted(() => ({
 }));
 // Preserve real scene objects and orbit controls; replace only WebGL rendering.
 vi.mock('three', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('three')>()),
+  ...(await importOriginal<typeof Three>()),
   WebGLRenderer: vi.fn(function () {
     return {
       domElement: document.createElement('canvas'),
@@ -40,7 +42,7 @@ vi.mock('three', async (importOriginal) => ({
 const orbit = vi.hoisted(() => ({ controls: undefined as { rotateSpeed: number } | undefined }));
 // Real orbit controls, recorded so tests can read their configuration.
 vi.mock('three/addons/controls/OrbitControls.js', async (importOriginal) => {
-  const { OrbitControls } = await importOriginal<typeof import('three/addons/controls/OrbitControls.js')>();
+  const { OrbitControls } = await importOriginal<typeof OrbitControlsModule>();
   return {
     OrbitControls: class extends OrbitControls {
       constructor(...args: ConstructorParameters<typeof OrbitControls>) {
@@ -56,7 +58,7 @@ const renderedMaterial = () =>
   ((gpu.render.mock.calls.at(-1)![0] as Scene).children[0] as Mesh).material as ShaderMaterial;
 
 const color = () => renderedMaterial().uniforms.lightColor!.value;
-const distribution = () => Array.from((renderedMaterial().uniforms.distribution!.value as DataTexture).image.data);
+const distribution = () => Array.from((renderedMaterial().uniforms.distribution!.value as DataTexture).image.data!);
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -89,7 +91,7 @@ it('clears the distribution, helper and document, disposes textures and can relo
     expect(helper.visible).toBe(false);
     const blank = material.uniforms.distribution!.value as DataTexture;
     expect(blank).not.toBe(texture);
-    expect(Array.from(blank.image.data).every((value) => value === 0)).toBe(true);
+    expect(Array.from(blank.image.data!).every((value) => value === 0)).toBe(true);
     expect(gpu.render).toHaveBeenCalledOnce();
     expect(viewer.getSettings()).toMatchObject({ exposure: 2, floorDistance: 4 });
     const blankDisposed = vi.spyOn(blank, 'dispose');
