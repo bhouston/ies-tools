@@ -8,6 +8,12 @@ export type UpAxis = 'x' | 'y' | 'z';
 export type Point2 = [number, number];
 export type Point3 = [number, number, number];
 
+/**
+ * @ensures result === value
+ * @ensures Number.isFinite(result)
+ * @ensures Number.isNaN(min) || result >= min
+ * @ensures Number.isNaN(max) || result <= max
+ */
 function finite(value: number, name: string, min = -Infinity, max = Infinity): number {
   if (!Number.isFinite(value) || value < min || value > max) {
     throw new RangeError(`${name} must be finite and in [${min}, ${max}]`);
