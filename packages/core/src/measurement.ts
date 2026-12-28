@@ -3,9 +3,9 @@ import { sampleIntensity, type IESProfile } from './profile.js';
 import { LOG_DECADES, logTicks } from './charts.js';
 
 export type MeasurementUnits = 'metric' | 'imperial';
-/** One footcandle is one lumen per square foot. */
-export const LUX_PER_FOOTCANDLE = 1 / 0.3048 ** 2;
 export const METERS_PER_FOOT = 0.3048;
+/** One footcandle is one lumen per square foot. */
+export const LUX_PER_FOOTCANDLE = 1 / (METERS_PER_FOOT * METERS_PER_FOOT);
 
 /**
  * @ensures (units === 'imperial' ? result === 'fc' : result === 'lx')
@@ -15,13 +15,19 @@ export const illuminanceUnit = (units: MeasurementUnits): 'fc' | 'lx' => (units 
  * @ensures (units === 'imperial' ? result === 'ft' : result === 'm')
  */
 export const lengthUnit = (units: MeasurementUnits): 'ft' | 'm' => (units === 'imperial' ? 'ft' : 'm');
-/** Lux to lux (metric) or footcandles (imperial). */
+/**
+ * Lux to lux (metric) or footcandles (imperial).
+ * @requires Number.isFinite(lux)
+ * @ensures units !== 'metric' || result === lux
+ * @ensures units !== 'imperial' || result === lux / LUX_PER_FOOTCANDLE
+ */
 export const illuminanceInUnits = (lux: number, units: MeasurementUnits) =>
   units === 'imperial' ? lux / LUX_PER_FOOTCANDLE : lux;
 /**
  * Metres to metres (metric) or feet (imperial).
  * @requires Number.isFinite(meters)
  * @ensures units !== 'metric' || result === meters
+ * @ensures units !== 'imperial' || result === meters / METERS_PER_FOOT
  */
 export const lengthInUnits = (meters: number, units: MeasurementUnits) =>
   units === 'imperial' ? meters / METERS_PER_FOOT : meters;
