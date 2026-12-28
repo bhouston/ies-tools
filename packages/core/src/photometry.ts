@@ -71,6 +71,9 @@ export interface SerializeLDTOptions extends PhotometryOptions {
   tiltDegrees?: number;
 }
 
+/**
+ * @ensures result.code === code && result.message === message && result.category === category
+ */
 function warning(code: string, category: ConversionWarning['category'], message: string): ConversionWarning {
   return { code, category, message };
 }
@@ -268,7 +271,10 @@ export function toPhotometricDocument(input: PhotometricInput, options: Photomet
   };
 }
 
-/** Detect IES by its version/TILT declaration; otherwise choose line-oriented EULUMDAT. */
+/**
+ * Detect IES by its version/TILT declaration; otherwise choose line-oriented EULUMDAT.
+ * @ensures format === undefined || result === format
+ */
 export function detectPhotometricFormat(text: string, format?: 'ies' | 'ldt'): 'ies' | 'ldt' {
   return (
     format ??

@@ -7,15 +7,30 @@ export type MeasurementUnits = 'metric' | 'imperial';
 export const LUX_PER_FOOTCANDLE = 1 / 0.3048 ** 2;
 export const METERS_PER_FOOT = 0.3048;
 
-export const illuminanceUnit = (units: MeasurementUnits) => (units === 'imperial' ? 'fc' : 'lx');
-export const lengthUnit = (units: MeasurementUnits) => (units === 'imperial' ? 'ft' : 'm');
+/**
+ * @ensures (units === 'imperial' ? result === 'fc' : result === 'lx')
+ */
+export const illuminanceUnit = (units: MeasurementUnits): 'fc' | 'lx' => (units === 'imperial' ? 'fc' : 'lx');
+/**
+ * @ensures (units === 'imperial' ? result === 'ft' : result === 'm')
+ */
+export const lengthUnit = (units: MeasurementUnits): 'ft' | 'm' => (units === 'imperial' ? 'ft' : 'm');
 /** Lux to lux (metric) or footcandles (imperial). */
 export const illuminanceInUnits = (lux: number, units: MeasurementUnits) =>
   units === 'imperial' ? lux / LUX_PER_FOOTCANDLE : lux;
-/** Metres to metres (metric) or feet (imperial). */
+/**
+ * Metres to metres (metric) or feet (imperial).
+ * @requires Number.isFinite(meters)
+ * @ensures units !== 'metric' || result === meters
+ */
 export const lengthInUnits = (meters: number, units: MeasurementUnits) =>
   units === 'imperial' ? meters / METERS_PER_FOOT : meters;
-/** Metres (metric) or feet (imperial) back to metres. */
+/**
+ * Metres (metric) or feet (imperial) back to metres.
+ * @requires Number.isFinite(value)
+ * @ensures units !== 'metric' || result === value
+ * @ensures units !== 'imperial' || result === value * METERS_PER_FOOT
+ */
 export const lengthFromUnits = (value: number, units: MeasurementUnits) =>
   units === 'imperial' ? value * METERS_PER_FOOT : value;
 

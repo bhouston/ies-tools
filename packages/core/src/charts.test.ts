@@ -106,6 +106,11 @@ describe('Log-scale intensity radius and beam markers', () => {
     expect(logTicks(1000)).toEqual([1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]);
     expect(logTicks(750)).toEqual([1, 2, 5, 10, 20, 50, 100, 200, 500]);
     expect(logTicks(0)).toEqual([]);
+    expect(logTicks(Number.MIN_VALUE)).toEqual([Number.MIN_VALUE]);
+    expect(logTicks(1, 400).at(-1)).toBe(1);
+    expect(logTicks(1e308, 310)[0]).toBe(0.01);
+    expect(logTicks(Infinity)).toEqual([]);
+    expect(logTicks(1, Infinity)).toEqual([]);
   });
   it('attaches signed beam and field crossings of an analytic cos²γ profile to vertical cuts', () => {
     const vertical = Array.from({ length: 181 }, (_, i) => i);
