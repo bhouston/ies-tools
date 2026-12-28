@@ -11,7 +11,10 @@ export interface PhotometryDiagnostic extends Omit<IESDiagnostic, 'code'> {
   code: string;
 }
 
-/** Explicit hint wins, then conventional extension; extensionless sources use content detection. */
+/**
+ * Explicit hint wins, then conventional extension; extensionless sources use content detection.
+ * @ensures hint === undefined || result === hint
+ */
 export function inputFormat(text: string, file = '', hint?: InputFormat): InputFormat {
   return hint ?? (/\.ies$/i.test(file) ? 'ies' : /\.ldt$/i.test(file) ? 'ldt' : detectPhotometricFormat(text));
 }

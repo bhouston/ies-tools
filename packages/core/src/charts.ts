@@ -9,10 +9,11 @@ export type Point2 = [number, number];
 export type Point3 = [number, number, number];
 
 /**
+ * @requires min <= max
  * @ensures result === value
  * @ensures Number.isFinite(result)
- * @ensures Number.isNaN(min) || result >= min
- * @ensures Number.isNaN(max) || result <= max
+ * @ensures result >= min
+ * @ensures result <= max
  */
 function finite(value: number, name: string, min = -Infinity, max = Infinity): number {
   if (!Number.isFinite(value) || value < min || value > max) {
@@ -20,6 +21,11 @@ function finite(value: number, name: string, min = -Infinity, max = Infinity): n
   }
   return value;
 }
+/**
+ * @requires min <= max
+ * @ensures Number.isInteger(result) && result === value
+ * @ensures result >= min && result <= max
+ */
 function count(value: number, name: string, min: number, max: number): number {
   finite(value, name, min, max);
   if (!Number.isInteger(value)) throw new RangeError(`${name} must be an integer`);
@@ -60,12 +66,15 @@ export function logRadius(intensity: number, maximum: number, decades = LOG_DECA
 }
 /** 1-2-5 candela ticks from Imax / 10^decades up to Imax, for log-scale rings. */
 export function logTicks(maximum: number, decades = LOG_DECADES): number[] {
-  if (!(maximum > 0)) return [];
-  const minimum = maximum / 10 ** decades;
+  if (!(maximum > 0) || !Number.isFinite(maximum) || !Number.isFinite(decades) || decades < 0) return [];
+  // Avoid a zero minimum, which would start the loop at -Infinity. For very
+  // wide ranges, divide in stages so the divisor itself does not overflow.
+  const lower = decades > 308 ? maximum / 1e308 / 10 ** (decades - 308) : maximum / 10 ** decades;
+  const minimum = Math.max(Number.MIN_VALUE, lower);
   const ticks: number[] = [];
   for (let power = Math.floor(Math.log10(minimum)); power <= Math.ceil(Math.log10(maximum)); power++)
     for (const step of [1, 2, 5]) {
-      const tick = Number((step * 10 ** power).toPrecision(12));
+      const tick = Number(`${step}e${power}`);
       if (tick >= minimum && tick <= maximum) ticks.push(tick);
     }
   return ticks;
