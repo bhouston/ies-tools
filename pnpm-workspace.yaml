@@ -12,6 +12,8 @@ minimumReleaseAgeExclude:
   - '@clidoc/yargs@1.1.2'
   - '@clidoc/docusaurus@1.1.2'
   - humanize-units@2.1.0
+  - '@rattlescript/cli@0.0.16'
+  - '@rattlescript/core@0.0.16'
 
 overrides:
   # sockjs (webpack-dev-server) pins websocket-driver below the patched 0.8.
