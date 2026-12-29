@@ -84,6 +84,11 @@ function isLDT(value: IESProfile | LDTProfile): value is LDTProfile {
   // oxlint-disable-next-line typescript/no-unnecessary-condition -- runtime check for untyped input
   return 'format' in value && value.format === 'ldt';
 }
+/**
+ * @ensures Object.is(result.width, value.width * scale)
+ * @ensures Object.is(result.length, value.length * scale)
+ * @ensures Object.is(result.height, value.height * scale)
+ */
 function scaledDimensions(value: LDTDimensions, scale: number): LDTDimensions {
   return { width: value.width * scale, length: value.length * scale, height: value.height * scale };
 }
@@ -425,10 +430,17 @@ export function serializeIES(input: PhotometricInput, options: PhotometryOptions
   return { value, warnings };
 }
 
+/**
+ * @ensures !result.includes('\n') && !result.includes('\r')
+ */
 function flat(text: string): string {
   return text.replace(/[\r\n]+/g, ' ');
 }
 
+/**
+ * @ensures angles.length >= 2 || result === 0
+ * @ensures result === 0 || (angles.length >= 2 && Object.is(result, angles[1] - angles[0]))
+ */
 function spacing(angles: number[]): number {
   const step = angles.length > 1 ? angles[1]! - angles[0]! : 0;
   return angles.every((angle, i) => Math.abs(angle - i * step) < 1e-7) ? step : 0;

@@ -31,6 +31,9 @@ function count(value: number, name: string, min: number, max: number): number {
   if (!Number.isInteger(value)) throw new RangeError(`${name} must be an integer`);
   return value;
 }
+/**
+ * @ensures result === value && options.includes(result)
+ */
 function choice<T extends string>(value: T, options: readonly T[], name: string): T {
   if (!options.includes(value)) throw new RangeError(`${name} must be one of ${options.join(', ')}`);
   return value;
@@ -43,6 +46,10 @@ function typeC(profile: IESProfile): void {
  * @ensures !Number.isNaN(degrees) || Number.isNaN(result)
  */
 const radians = (degrees: number) => (degrees * Math.PI) / 180;
+/**
+ * @requires Number.isSafeInteger(angle) && -360 <= angle && angle <= 360
+ * @ensures 0 <= result && result < 360
+ */
 const wrapped = (angle: number) => ((angle % 360) + 360) % 360;
 function sample(profile: IESProfile, vertical: number, horizontal: number, lampTilt: number): number {
   return finite(sampleIntensity(profile, vertical, horizontal, lampTilt), 'Sampled candela', 0);
