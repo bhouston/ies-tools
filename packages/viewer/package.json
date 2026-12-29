@@ -68,7 +68,7 @@
   },
   "dependencies": {
     "@ies-tools/core": "workspace:*",
-    "humanize-units": "^2.1.0"
+    "humanize-units": "^2.1.1"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.18",
