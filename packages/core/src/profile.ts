@@ -62,6 +62,10 @@ function bracket(angles: number[], angle: number): [number, number, number] {
   return [lo, hi, (angle - angles[lo]!) / (angles[hi]! - angles[lo]!)];
 }
 
+/**
+ * @ensures t !== 0 || !Number.isFinite(b - a) || result === a
+ * @ensures a !== b || !Number.isFinite(a) || !Number.isFinite(t) || result === a
+ */
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
 }

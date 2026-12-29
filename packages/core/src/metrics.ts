@@ -310,7 +310,15 @@ export const unsupportedExtendedMetrics: ExtendedMetrics = {
   zonalLumens: null,
 };
 
+/**
+ * @ensures (result === null) === !(whole > 0)
+ * @ensures !(whole > 0) || Object.is(result, part / whole)
+ */
 const ratio = (part: number, whole: number) => (whole > 0 ? part / whole : null);
+/**
+ * @ensures (result === null) === (fraction === null)
+ * @ensures fraction === null || Object.is(result, Math.round(fraction * 100))
+ */
 const percent = (fraction: number | null) => (fraction === null ? null : Math.round(fraction * 100));
 
 function extendedMetrics(

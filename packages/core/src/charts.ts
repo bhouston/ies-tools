@@ -38,6 +38,10 @@ function choice<T extends string>(value: T, options: readonly T[], name: string)
 function typeC(profile: IESProfile): void {
   if (profile.photometricType !== 1) throw new Error('Photometric graphs support Type C photometry only (type 1)');
 }
+/**
+ * @ensures Object.is(result, (degrees * Math.PI) / 180)
+ * @ensures !Number.isNaN(degrees) || Number.isNaN(result)
+ */
 const radians = (degrees: number) => (degrees * Math.PI) / 180;
 const wrapped = (angle: number) => ((angle % 360) + 360) % 360;
 function sample(profile: IESProfile, vertical: number, horizontal: number, lampTilt: number): number {
