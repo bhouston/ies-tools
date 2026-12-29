@@ -25,6 +25,11 @@ export function lineRange(lines: string[], line: number): SourceRange {
   return { line, start, end: Math.max(start, text.trimEnd().length) };
 }
 
+/**
+ * @requires lines.length > 0
+ * @ensures result.line === lines.length - 1 && result.start === result.end
+ * @ensures result.end === lines[lines.length - 1].length
+ */
 export function endRange(lines: string[]): SourceRange {
   // Splitting text always yields at least one line.
   const line = lines.length - 1;
