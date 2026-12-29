@@ -12,8 +12,8 @@ minimumReleaseAgeExclude:
   - '@clidoc/yargs@1.1.2'
   - '@clidoc/docusaurus@1.1.2'
   - humanize-units@2.1.0 || 2.1.1
-  - 'verifyscript@0.0.19'
-  - '@verifyscript/core@0.0.19'
+  - 'verifyscript@0.0.21'
+  - '@verifyscript/core@0.0.21'
   - yargs-file-commands@2.1.2
 
 overrides:
