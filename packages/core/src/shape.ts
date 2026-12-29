@@ -41,6 +41,11 @@ export interface LuminousShape {
 }
 
 const ZERO = 1e-9;
+/**
+ * @ensures (result === '+') === (value > ZERO)
+ * @ensures (result === '-') === (value < -ZERO)
+ * @ensures !Number.isNaN(value) || result === '0'
+ */
 const sign = (value: number) => (value > ZERO ? '+' : value < -ZERO ? '-' : '0');
 // LM-63 gives no equality tolerance for "diameter" cells. Files round, so values within 0.1% count as equal.
 const same = (a: number, b: number) => Math.abs(Math.abs(a) - Math.abs(b)) <= 1e-3 * Math.max(Math.abs(a), Math.abs(b));
