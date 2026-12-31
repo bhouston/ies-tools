@@ -7,6 +7,8 @@
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=benhouston3d.ies-vscode-extension"><img src="https://img.shields.io/open-vsx/v/benhouston3d/ies-vscode-extension.svg" alt="open vsx version"></a>
   <a href="https://open-vsx.org/extension/benhouston3d/ies-vscode-extension"><img src="https://img.shields.io/open-vsx/dt/benhouston3d/ies-vscode-extension.svg" alt="open vsx downloads"></a>
+  <a href="https://ies-tools.ben3d.ca/coverage/"><img src="https://ies-tools.ben3d.ca/coverage/packages/vscode-extension.svg" alt="coverage"></a>
+  <a href="https://github.com/bhouston/ies-tools/actions/workflows/verify.yml"><img src="https://raw.githubusercontent.com/bhouston/ies-tools/verifyscript-badges/verified.svg" title="Repository verification coverage" alt="VerifyScript verified coverage"></a>
   <a href="https://discord.gg/fwupDN493R"><img src="https://img.shields.io/badge/chat-discord-blue?style=flat&logo=discord" alt="discord chat"></a>
   <a href="https://ies-tools.ben3d.ca"><img src="https://img.shields.io/badge/docs-read-blue?style=flat" alt="documentation"></a>
 </p>
