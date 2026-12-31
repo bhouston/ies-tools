@@ -7,6 +7,8 @@
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=benhouston3d.ies-vscode-extension"><img src="https://img.shields.io/open-vsx/v/benhouston3d/ies-vscode-extension.svg" alt="open vsx version"></a>
   <a href="https://open-vsx.org/extension/benhouston3d/ies-vscode-extension"><img src="https://img.shields.io/open-vsx/dt/benhouston3d/ies-vscode-extension.svg" alt="open vsx downloads"></a>
+  <a href="https://ies-tools.ben3d.ca/coverage/"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fies-tools.ben3d.ca%2Fcoverage%2Fpackages%2Fvscode-extension.svg&amp;query=%28%2F%2F%2A%5Blocal-name%28%29%3D%22text%22%5D%29%5Blast%28%29%5D&amp;label=statement%20coverage&amp;color=238636" alt="coverage"></a>
+  <a href="https://github.com/bhouston/ies-tools/actions/workflows/verify.yml"><img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbhouston%2Fies-tools%2Fverifyscript-badges%2Fverified.svg&amp;query=%28%2F%2F%2A%5Blocal-name%28%29%3D%22text%22%5D%29%5Blast%28%29%5D&amp;label=verified&amp;color=ffce36" title="Repository verification coverage" alt="VerifyScript verified coverage"></a>
   <a href="https://discord.gg/fwupDN493R"><img src="https://img.shields.io/badge/chat-discord-blue?style=flat&logo=discord" alt="discord chat"></a>
   <a href="https://ies-tools.ben3d.ca"><img src="https://img.shields.io/badge/docs-read-blue?style=flat" alt="documentation"></a>
 </p>
