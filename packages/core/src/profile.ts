@@ -48,12 +48,22 @@ export interface IESProfile {
   tilt: IESTilt | null;
 }
 
+/**
+ * @requires 0 < angles.length && angles.length <= 1000000000
+ * @ensures 0 <= result[0] && result[0] < angles.length
+ * @ensures 0 <= result[1] && result[1] < angles.length
+ * @ensures !(angle <= angles[0]) || (result[0] === 0 && result[1] === 0)
+ */
 function bracket(angles: number[], angle: number): [number, number, number] {
   if (angles.length === 1 || angle <= angles[0]!) return [0, 0, 0];
   const last = angles.length - 1;
   if (angle >= angles[last]!) return [last, last, 0];
   let lo = 0;
   let hi = last;
+  /**
+   * @invariant Number.isInteger(lo) && Number.isInteger(hi) && 0 <= lo && lo < hi && hi <= last
+   * @decreases hi - lo
+   */
   while (hi - lo > 1) {
     const mid = (lo + hi) >>> 1;
     if (angles[mid]! <= angle) lo = mid;

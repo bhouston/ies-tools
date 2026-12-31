@@ -19,6 +19,11 @@ export interface SourceField extends SourceRange {
 /** Ranges of parsed profile fields, keyed by diagnostic field name. Kept outside the profile objects. */
 export const profileRanges = new WeakMap<object, Record<string, SourceRange>>();
 
+/**
+ * @requires Number.isSafeInteger(line) && 0 <= line && line < lines.length
+ * @ensures result.line === line && 0 <= result.start && result.start <= result.end
+ * @ensures result.end <= lines[line].length
+ */
 export function lineRange(lines: string[], line: number): SourceRange {
   const text = lines[line]!;
   const start = text.length - text.trimStart().length;
