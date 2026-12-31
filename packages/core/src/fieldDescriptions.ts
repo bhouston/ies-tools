@@ -38,7 +38,11 @@ export const IES_FORMAT_LINE: Readonly<Record<string, string>> = {
   'LM-63-2019': 'Format line: ANSI/IES LM-63-2019',
 };
 
-/** The second number on the ballast line changed meaning between editions. */
+/**
+ * The second number on the ballast line changed meaning between editions.
+ * @ensures (version === 'LM-63-1986' || version === 'LM-63-1991') === (result[0] === 'Ballast-lamp photometric factor')
+ * @ensures (version === 'LM-63-2019') === (result[0] === 'File generation type')
+ */
 export function iesSecondFieldDescription(version: string): [string, string] {
   if (version === 'LM-63-1986' || version === 'LM-63-1991')
     return ['Ballast-lamp photometric factor', 'Multiplier applied to every candela value in this edition'];

@@ -117,7 +117,11 @@ export interface FluxBreakdown {
   cumulative: number[];
 }
 
-/** Integral of a linear segment I(θ) from (a, ia) to (b, ib) times sin θ, in radians. */
+/**
+ * Integral of a linear segment I(θ) from (a, ia) to (b, ib) times sin θ, in radians.
+ * @requires Math.abs(a) <= 10 && Math.abs(b) <= 10
+ * @ensures !(Number.isNaN(ia) || Number.isNaN(ib)) || Number.isNaN(result)
+ */
 function segmentIntegral(a: number, b: number, ia: number, ib: number): number {
   // Exact integral of linear intensity × sin θ. A midpoint form avoids cancellation
   // in cos(a)-cos(b) and sin(h)/h-cos(h) on very narrow measured intervals.

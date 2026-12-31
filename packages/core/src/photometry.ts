@@ -92,6 +92,10 @@ function isLDT(value: IESProfile | LDTProfile): value is LDTProfile {
 function scaledDimensions(value: LDTDimensions, scale: number): LDTDimensions {
   return { width: value.width * scale, length: value.length * scale, height: value.height * scale };
 }
+/**
+ * @ensures angles.length > 0
+ * @ensures angles.every((angle) => Number.isFinite(angle) && !(angle < min) && !(angle > max))
+ */
 function checkProfileAngles(angles: number[], name: string, min: number, max: number): void {
   if (
     !angles.length ||
@@ -130,6 +134,9 @@ function validateCompatibleProfile(profile: IESProfile): void {
       throw new Error('Invalid compatible profile: unsupported Type C horizontal coverage');
   }
 }
+/**
+ * @ensures profile.photometricType === 1
+ */
 function sourceType(profile: IESProfile): void {
   if (profile.photometricType !== 1)
     throw new Error(
@@ -363,6 +370,10 @@ export function toIESProfile(input: PhotometricInput, options: PhotometryOptions
   };
 }
 
+/**
+ * @requires values.length <= 1000000000
+ * @ensures values.length > 0 || result === ''
+ */
 function packed(values: number[]): string {
   const lines: string[] = [];
   let line = '';

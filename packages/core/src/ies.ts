@@ -264,6 +264,8 @@ export type PhotometricTypeSupport =
 
 /** Report whether a profile can be sampled, charted and previewed in 3D, so hosts can decide whether to mount a viewer.
  * Type A/B profiles stay available for parsing, inspection, validation and summaries.
+ * @requires Number.isSafeInteger(profile.photometricType)
+ * @ensures result.supported === (profile.photometricType === 1)
  */
 export function getPhotometricTypeSupport(profile: Pick<IESProfile, 'photometricType'>): PhotometricTypeSupport {
   const type = profile.photometricType;

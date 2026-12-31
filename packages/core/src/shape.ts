@@ -48,6 +48,10 @@ const ZERO = 1e-9;
  */
 const sign = (value: number) => (value > ZERO ? '+' : value < -ZERO ? '-' : '0');
 // LM-63 gives no equality tolerance for "diameter" cells. Files round, so values within 0.1% count as equal.
+/**
+ * @ensures a !== b || !Number.isFinite(a) || result
+ * @ensures (!Number.isNaN(a) && !Number.isNaN(b)) || !result
+ */
 const same = (a: number, b: number) => Math.abs(Math.abs(a) - Math.abs(b)) <= 1e-3 * Math.max(Math.abs(a), Math.abs(b));
 
 /**

@@ -38,6 +38,9 @@ function choice<T extends string>(value: T, options: readonly T[], name: string)
   if (!options.includes(value)) throw new RangeError(`${name} must be one of ${options.join(', ')}`);
   return value;
 }
+/**
+ * @ensures profile.photometricType === 1
+ */
 function typeC(profile: IESProfile): void {
   if (profile.photometricType !== 1) throw new Error('Photometric graphs support Type C photometry only (type 1)');
 }
@@ -70,7 +73,11 @@ export function niceTicks(maximum: number, intervals = 4): number[] {
 }
 /** Decades shown by log-scale intensity graphs. */
 export const LOG_DECADES = 3;
-/** Log radius fraction log10(I / Imin) / decades, Imin = Imax / 10^decades; at or below Imin maps to 0. */
+/**
+ * Log radius fraction log10(I / Imin) / decades, Imin = Imax / 10^decades; at or below Imin maps to 0.
+ * @requires Number.isFinite(intensity) && Number.isFinite(maximum)
+ * @ensures (maximum > 0 && intensity > 0) || result === 0
+ */
 export function logRadius(intensity: number, maximum: number, decades = LOG_DECADES): number {
   if (!(maximum > 0) || !(intensity > 0)) return 0;
   return Math.max(0, Math.log10(intensity / maximum) / decades + 1);
@@ -90,7 +97,10 @@ export function logTicks(maximum: number, decades = LOG_DECADES): number[] {
     }
   return ticks;
 }
-/** Four significant digits, or exponent form for very small/large values; used in curve labels. */
+/**
+ * Four significant digits, or exponent form for very small/large values; used in curve labels.
+ * @ensures result.length > 0
+ */
 export function formatGraphValue(value: number): string {
   if (value !== 0 && (Math.abs(value) < 0.01 || Math.abs(value) >= 100000)) return value.toExponential(1);
   return Number(value.toPrecision(4)).toString();
@@ -491,6 +501,10 @@ export interface ConeDiagram {
   planes: [ConePlane, ConePlane];
   rows: ConeRow[];
 }
+/**
+ * @ensures (left !== undefined && right !== undefined) || result === null
+ * @ensures left === undefined || right === undefined || !(Math.abs(left) >= 90 || Math.abs(right) >= 90) || result === null
+ */
 const coneDiameter = (distance: number, left?: number, right?: number) =>
   left === undefined || right === undefined || Math.abs(left) >= 90 || Math.abs(right) >= 90
     ? null

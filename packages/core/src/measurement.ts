@@ -85,11 +85,19 @@ function peakReceiver(
   return peak;
 }
 
-/** Luminance in cd/m² that saturates a camera at `ev100` (ISO 100): L_max = 78 / (100 · 0.65) · 2^EV100 = 1.2 · 2^EV100. */
+/**
+ * Luminance in cd/m² that saturates a camera at `ev100` (ISO 100): L_max = 78 / (100 · 0.65) · 2^EV100 = 1.2 · 2^EV100.
+ * @ensures ev100 !== 0 || result === 1.2
+ * @ensures Number.isNaN(ev100) || result >= 0
+ */
 export const saturationLuminance = (ev100: number) => 1.2 * 2 ** ev100;
 /** Display value, before tone mapping, at which auto exposure places the peak luminance: where ACES and AgX roll into their shoulder, keeping the hotspot gradient. */
 export const AUTO_EXPOSURE_PEAK = 1;
-/** Metered EV100 that displays `peakLuminance` (cd/m²) as {@link AUTO_EXPOSURE_PEAK}, rounded to 0.1 EV. */
+/**
+ * Metered EV100 that displays `peakLuminance` (cd/m²) as {@link AUTO_EXPOSURE_PEAK}, rounded to 0.1 EV.
+ * @requires 0 < peakLuminance && peakLuminance < Infinity
+ * @ensures peakLuminance !== 1.2 || result === 0
+ */
 export const autoExposureValue = (peakLuminance: number) =>
   Math.round(Math.log2(peakLuminance / saturationLuminance(0) / AUTO_EXPOSURE_PEAK) * 10) / 10;
 
@@ -124,7 +132,12 @@ const illuminanceFormat = new Intl.NumberFormat('en-US', {
 /** An illuminance as a plain decimal: three significant digits (whole numbers from 100 up), never exponent notation. */
 export const formatIlluminance = (value: number) => illuminanceFormat.format(value);
 
-/** The isolux chart's perceptual blue-to-yellow ramp, hsl(235 − 195t, 80%, 15 + 50t%), as sRGB bytes. */
+/**
+ * The isolux chart's perceptual blue-to-yellow ramp, hsl(235 − 195t, 80%, 15 + 50t%), as sRGB bytes.
+ * @ensures !Number.isNaN(t) || Number.isNaN(result[0])
+ * @ensures t !== 0 || (result[0] === 8 && result[1] === 13 && result[2] === 69)
+ * @ensures t !== 1 || (result[0] === 237 && result[1] === 190 && result[2] === 94)
+ */
 export function illuminanceRampRgb(t: number): [number, number, number] {
   const h = 235 - t * 195,
     l = (15 + t * 50) / 100,
@@ -136,7 +149,12 @@ export function illuminanceRampRgb(t: number): [number, number, number] {
   return [f(0), f(8), f(4)];
 }
 
-/** A length such as "2.00 m" or "6.56 ft". */
+/**
+ * A length such as "2.00 m" or "6.56 ft".
+ * @requires Number.isFinite(meters)
+ * @requires Number.isInteger(digits) && 0 <= digits && digits <= 100
+ * @ensures result.endsWith(units === 'imperial' ? ' ft' : ' m')
+ */
 export const formatLength = (meters: number, units: MeasurementUnits, digits = 2) =>
   `${lengthInUnits(meters, units).toFixed(digits)} ${lengthUnit(units)}`;
 
