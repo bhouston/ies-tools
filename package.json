@@ -10,7 +10,7 @@
     "build": "pnpm -r --filter !ies-docs build",
     "tsc": "pnpm -r --filter !ies-docs exec tsc --noEmit",
     "dev": "pnpm --filter ies-website dev",
-    "verify": "vsc --project packages/core",
+    "verify": "vsc",
     "test": "vitest run",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
